@@ -1,0 +1,65 @@
+.trust-bar {
+  background: var(--color-primary);
+  padding: 18px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.trust-bar::before,
+.trust-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.trust-bar::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-primary), transparent);
+}
+
+.trust-bar::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-primary), transparent);
+}
+
+.trust-bar__track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  animation: trustScroll 35s linear infinite;
+  width: max-content;
+}
+
+.trust-bar:hover .trust-bar__track {
+  animation-play-state: paused;
+}
+
+@keyframes trustScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.trust-bar__item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 32px;
+  color: var(--color-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.trust-bar__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex-shrink: 0;
+}

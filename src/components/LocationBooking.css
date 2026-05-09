@@ -1,0 +1,262 @@
+.location { background: var(--color-background); }
+
+.location__header { text-align: center; margin-bottom: 64px; }
+.location__header p { max-width: 480px; margin: 16px auto 0; color: var(--color-text-muted); }
+
+.location__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* --- Clinic Card --- */
+.location__info { display: flex; flex-direction: column; gap: 24px; }
+
+.location__clinic-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+.location__clinic-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  background: rgba(10,61,43,0.08);
+  color: var(--color-primary);
+  border-radius: var(--radius-full);
+  width: fit-content;
+}
+
+[data-theme="dark"] .location__clinic-badge {
+  background: rgba(232,213,184,0.1);
+  color: var(--color-secondary);
+}
+
+.location__clinic-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.location__detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.location__detail svg { color: var(--color-accent); flex-shrink: 0; margin-top: 2px; }
+.location__detail a { color: var(--color-primary); font-weight: 500; }
+.location__detail a:hover { text-decoration: underline; }
+
+[data-theme="dark"] .location__detail a { color: var(--color-secondary); }
+
+.location__hours {
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.location__hours-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-accent);
+  margin-bottom: 4px;
+}
+
+.location__hours-header svg { color: var(--color-accent); }
+
+.location__hour-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.location__contact-btns {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.location__contact-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all var(--transition-fast);
+}
+
+.location__contact-btn--call {
+  background: rgba(10,61,43,0.08);
+  color: var(--color-primary);
+  border: 1.5px solid rgba(10,61,43,0.15);
+}
+
+.location__contact-btn--call:hover {
+  background: var(--color-primary);
+  color: var(--color-secondary);
+}
+
+.location__contact-btn--whatsapp {
+  background: rgba(37,211,102,0.1);
+  color: #25D366;
+  border: 1.5px solid rgba(37,211,102,0.2);
+}
+
+.location__contact-btn--whatsapp:hover {
+  background: #25D366;
+  color: white;
+}
+
+/* Map */
+.location__map {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+}
+
+/* --- Form --- */
+.location__form-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.location__form-header {
+  padding: 32px 36px 0;
+}
+
+.location__form-header h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.location__form-header p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.location__form {
+  padding: 24px 36px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.location__form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.location__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.location__field label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.location__field input,
+.location__field select {
+  padding: 14px 16px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  width: 100%;
+}
+
+.location__field input:focus,
+.location__field select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(10,61,43,0.08);
+}
+
+.location__submit {
+  width: 100%;
+  justify-content: center;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.location__form-note {
+  font-size: 12px;
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+/* Success State */
+.location__success {
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.location__success-icon { font-size: 60px; }
+
+.location__success h4 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--color-primary);
+}
+
+.location__success p {
+  font-size: 15px;
+  color: var(--color-text-muted);
+  max-width: 320px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .location__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .location__form-row { grid-template-columns: 1fr; }
+  .location__clinic-card { padding: 24px; }
+  .location__form { padding: 20px 24px 32px; }
+  .location__form-header { padding: 24px 24px 0; }
+}
